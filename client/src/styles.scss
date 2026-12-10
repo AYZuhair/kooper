@@ -1,0 +1,651 @@
+/* You can add global styles to this file, and also import other style files */
+@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Comfortaa:wght@300..700&family=Quicksand:wght@300..700&family=Nunito:wght@200..900&display=swap');
+@import url('https://fonts.cdnfonts.com/css/sf-pro-display');
+@import '@angular/material/prebuilt-themes/indigo-pink.css';
+ 
+ * {
+   box-sizing: border-box;
+ }
+ 
+ html, body {
+   overflow-x: hidden;
+   margin: 0;
+   padding: 0;
+   min-height: 100vh;
+   background: transparent !important;
+   transition: background-color 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+ }
+
+:root {
+  /* Premium Liquid Colors */
+  --primary-blue: #3b82f6;
+  --primary-purple: #8b5cf6;
+  --liquid-gradient: linear-gradient(135deg, rgba(59, 130, 246, 0.8) 0%, rgba(139, 92, 246, 0.8) 100%);
+  --font-main: 'SF Pro Display', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  
+  /* Semantic Atmospheric Tokens (Light Mode) */
+  --bg-main: #f8fafc;
+  --bg-surface: #ffffff;
+  --bg-surface-alt: #f1f5f9;
+  
+  --content-primary: #0f172a;   /* Deep Slate for extreme readability */
+  --content-secondary: #475569; /* Muted Slate */
+  --content-tertiary: #94a3b8;  /* Labels/Meta */
+  
+  --border-adaptive: rgba(0, 0, 0, 0.08);
+  --border-glass: rgba(255, 255, 255, 0.4);
+  
+  /* Glass Refraction Suite */
+  --glass-blur: blur(24px) saturate(180%);
+  --glass-shadow: 
+    0 10px 15px -3px rgba(0, 0, 0, 0.05),
+    0 4px 6px -2px rgba(0, 0, 0, 0.02),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.4);
+  
+  --noise-opacity: 0.03;
+  --nexus-dot-color: rgba(0, 0, 0, 0.12);
+
+  /* Nexus Redesign Tokens */
+  --nexus-surface: rgba(255, 255, 255, 0.35);
+  --nexus-card-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.07);
+  --specular: linear-gradient(135deg, rgba(255, 255, 255, 0.4) 0%, transparent 50%, rgba(255, 255, 255, 0.1) 100%);
+  
+  --bg-overlay: rgba(255, 255, 255, 0.6);
+  --nexus-glass-blur: blur(40px);
+  --noise-opacity: 0.03;
+
+  /* Tiered Blur System */
+  --blur-subtle: blur(8px);
+  --blur-medium: blur(20px);
+  --blur-heavy: blur(40px);
+  --blur-ultra: blur(80px);
+  
+  --bg-hover: rgba(0, 0, 0, 0.05);
+  --logo-orb-bg: #ffffff;
+  --nexus-primary: var(--primary-blue);
+  --nexus-primary-rgb: 59, 130, 246;
+}
+
+/* Performance Mode Overrides (Ultra Fast, Zero Blur) */
+body.mode-performance {
+  --glass-blur: blur(0px);
+  --nexus-glass-blur: blur(0px);
+  --noise-opacity: 0;
+  
+  /* Tiered Blur Scaling - Disabled for speed */
+  --blur-subtle: blur(0px);
+  --blur-medium: blur(0px);
+  --blur-heavy: blur(0px);
+  --blur-ultra: blur(0px);
+  
+  .nexus-mesh-bg {
+    animation: none !important;
+    filter: blur(20px) !important;
+    opacity: 0.3;
+  }
+  
+  .nexus-dots-bg {
+    animation: none !important;
+    opacity: 0.2;
+  }
+
+  /* Force sharp edges globally */
+  * { 
+    backdrop-filter: none !important; 
+    -webkit-backdrop-filter: none !important;
+  }
+
+  .settings-sidebar,
+  .profile-sidebar,
+  .profile-sidebar-wrapper,
+  .notification-dropdown,
+  .profile-dropdown-up,
+  .liquid-navbar {
+    background: var(--bg-surface) !important;
+    background-image: none !important;
+    box-shadow: none !important;
+  }
+
+  .auth-visual-side .visual-mesh {
+    animation: none !important;
+    filter: blur(20px) !important;
+    opacity: 0.2;
+  }
+}
+
+/* Polish Mode (High-Fidelity, Liquid Experience) */
+body.mode-polish {
+  --glass-blur: blur(32px) saturate(220%);
+  --nexus-glass-blur: blur(60px);
+  --noise-opacity: 0.04;
+
+  --blur-subtle: blur(12px);
+  --blur-medium: blur(28px);
+  --blur-heavy: blur(60px);
+  --blur-ultra: blur(100px);
+
+  .nexus-mesh-bg {
+    animation-duration: 15s !important;
+    opacity: 1;
+  }
+
+  .auth-visual-side .visual-mesh {
+    animation-duration: 12s !important;
+    filter: blur(100px) !important;
+    opacity: 0.8;
+  }
+
+  .auth-visual-side .brand-text {
+    text-shadow: 0 0 30px rgba(59, 130, 246, 0.4);
+  }
+}
+
+body.dark {
+  /* ═══ Midnight Neural Dark Palette ═══ */
+  --bg-main: #04070f;           /* Deepest Abyss */
+  --bg-surface: #080f1e;        /* Dark Navy Surface */
+  --bg-surface-alt: #0d1829;    /* Elevated Surface */
+  
+  --content-primary: #f0f6ff;   /* Ice White — crisp readability */
+  --content-secondary: #8da9cc; /* Muted Steel Blue */
+  --content-tertiary: #4d6a8a;  /* Dim Labels */
+  
+  --border-adaptive: rgba(99, 155, 255, 0.12);
+  --border-glass: rgba(99, 155, 255, 0.06);
+  
+  --glass-shadow: 
+    0 24px 48px rgba(0, 0, 0, 0.6),
+    0 8px 16px rgba(0, 0, 0, 0.4),
+    inset 0 0 0 1px rgba(99, 155, 255, 0.07);
+    
+  --noise-opacity: 0.04;
+  --nexus-dot-color: rgba(99, 155, 255, 0.16);
+
+  /* Dark mode ultra-deep glass */
+  --nexus-surface: rgba(8, 15, 30, 0.7);
+  --specular: linear-gradient(135deg, rgba(99,155,255,0.08) 0%, transparent 50%, rgba(99,155,255,0.03) 100%);
+  --bg-overlay: rgba(0, 0, 0, 0.4);
+  --bg-hover: rgba(255, 255, 255, 0.06);
+  --logo-orb-bg: var(--bg-surface);
+  --nexus-primary: #639bff;   /* Brighter Neural Blue for Dark mode */
+  --nexus-primary-rgb: 99, 155, 255;
+}
+
+body.midnight {
+  /* ═══ Midnight Cyberpunk Palette ═══ */
+  --bg-main: #020308;
+  --bg-surface: #0a0b1e;
+  --bg-surface-alt: #121435;
+  
+  --content-primary: #e0e7ff;   /* Vibrant Indigo Ice */
+  --content-secondary: #94a3b8;
+  --content-tertiary: #64748b;
+
+  --primary-blue: #818cf8;      /* Indigo 400 */
+  --primary-purple: #c084fc;
+  
+  --border-adaptive: rgba(129, 140, 248, 0.15);
+  --border-glass: rgba(129, 140, 248, 0.08);
+  
+  --glass-shadow: 0 20px 50px rgba(0, 0, 0, 0.8), inset 0 0 0 1px rgba(129, 140, 248, 0.1);
+  --nexus-dot-color: rgba(129, 140, 248, 0.1);
+  --nexus-surface: rgba(10, 11, 30, 0.85);
+  --bg-overlay: rgba(2, 3, 8, 0.6);
+  --bg-hover: rgba(129, 140, 248, 0.1);
+  --logo-orb-bg: #0a0b1e;
+  --nexus-primary: var(--primary-blue);
+  --nexus-primary-rgb: 129, 140, 248;
+}
+
+body.cream {
+  /* ═══ Warm Minimalist Cream Palette ═══ */
+  --bg-main: #fdfcf7;           /* Warm Paper */
+  --bg-surface: #ffffff;
+  --bg-surface-alt: #f8f6f0;
+  
+  --content-primary: #1a1a1a;   /* Deep Dark Espresso */
+  --content-secondary: #57534e; /* Darker Slate */
+  --content-tertiary: #a8a29e;
+  
+  --primary-blue: #d4a373;      /* Muted Tan / Earth */
+  --primary-purple: #bc6c25;
+  
+  --border-adaptive: rgba(44, 39, 36, 0.06);
+  --border-glass: rgba(255, 255, 255, 0.5);
+  
+  --glass-shadow: 0 12px 30px rgba(44, 39, 36, 0.04), inset 0 0 0 1px rgba(255, 255, 255, 0.8);
+  --nexus-dot-color: rgba(212, 163, 115, 0.12);
+  --nexus-surface: rgba(255, 254, 249, 0.9);
+  --bg-overlay: rgba(253, 252, 247, 0.6);
+  --bg-hover: rgba(212, 163, 115, 0.08);
+  --logo-orb-bg: #ffffff;
+  --nexus-primary: #bc6c25;   /* Earth-tone Primary for Cream theme */
+  --nexus-primary-rgb: 188, 108, 37;
+}
+
+body.terminal {
+  /* ═══ Terminal Hacker ═══ */
+  --bg-main: #020202;
+  --bg-surface: #0a0a0a;
+  --bg-surface-alt: #121212;
+  
+  --content-primary: #00ff41;   /* Matrix Green */
+  --content-secondary: #00e619; /* Vibrant Mid-Green */
+  --content-tertiary: #00bf15;  /* Clearly Readable Green */
+  
+  --primary-blue: #00ff41;
+  --primary-purple: #00ff41;
+  
+  --font-main: 'Fira Code', 'Courier New', Courier, monospace;
+  --border-adaptive: #00ff41;
+  --border-glass: rgba(0, 255, 65, 0.2);
+  
+  --glass-shadow: 0 0 20px rgba(0, 255, 65, 0.1), inset 0 0 0 1px #00ff41;
+  --nexus-surface: rgba(0, 0, 0, 0.9);
+  --noise-opacity: 0.15;
+  --bg-overlay: rgba(0, 0, 0, 0.85);
+  --bg-hover: rgba(0, 255, 65, 0.15);
+  --logo-orb-bg: #000000;
+  --nexus-primary: #00ff41;
+  --nexus-primary-rgb: 0, 255, 65;
+}
+
+body.synthwave {
+  /* ═══ Synthwave Neon ═══ */
+  --bg-main: #1a1133;
+  --bg-surface: #241b45;
+  --bg-surface-alt: #2d2456;
+  
+  --content-primary: #ffffff;   /* High-contrast White */
+  --content-secondary: #08f7fe; /* Cyan */
+  --content-tertiary: #d480d8;  /* Vibrant Pastel Magenta */
+  
+  --primary-blue: #08f7fe;
+  --primary-purple: #ff2079;
+  
+  --border-adaptive: #ff2079;
+  --border-glass: rgba(255, 32, 121, 0.3);
+  
+  --glass-shadow: 0 0 25px rgba(255, 32, 121, 0.2), 0 0 10px rgba(8, 247, 254, 0.1);
+  --nexus-dot-color: rgba(8, 247, 254, 0.1);
+  --nexus-surface: rgba(26, 17, 51, 0.8);
+  --liquid-gradient: linear-gradient(135deg, #ff2079 0%, #08f7fe 100%);
+  --bg-overlay: rgba(26, 17, 51, 0.8);
+  --bg-hover: rgba(255, 32, 121, 0.2);
+  --logo-orb-bg: #1a1133;
+  --nexus-primary: #ff2079;
+  --nexus-primary-rgb: 255, 32, 121;
+}
+
+/* Noise Texture Overlay */
+.noise-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+  opacity: var(--noise-opacity);
+  background: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3column%3filter id='noiseFilter'%3column%3feTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3column%3f/filter%3column%3rect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3column%3f/svg%3column");
+}
+
+.liquid-glass {
+  background: var(--bg-surface);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--border-adaptive);
+  box-shadow: var(--glass-shadow);
+  border-radius: 28px;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Frosted Glass - Heavy (for navbar, dropdowns, popups) */
+.liquid-glass-heavy {
+  background: var(--nexus-surface);
+  backdrop-filter: var(--nexus-glass-blur);
+  -webkit-backdrop-filter: var(--nexus-glass-blur);
+  border: 1px solid var(--border-adaptive);
+  box-shadow:
+    0 20px 40px rgba(0, 0, 0, 0.12),
+    inset 0 0 0 1px var(--border-glass);
+  isolation: isolate;
+  transform: translateZ(0);
+}
+
+/* Frosted Navbar - Dense Glass */
+.liquid-navbar {
+  background: var(--navbar-glass) !important;
+  backdrop-filter: var(--nexus-blur) !important;
+  -webkit-backdrop-filter: var(--nexus-blur) !important;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  box-shadow:
+    0 30px 60px rgba(0, 0, 0, 0.15),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.1);
+  transform: translateZ(0);
+  will-change: backdrop-filter;
+}
+
+/* Nexus Redesign Utilities */
+.nexus-mesh-bg {
+  position: fixed;
+  inset: 0 !important;
+  z-index: 5;
+  background: 
+    radial-gradient(circle at 15% 15%, rgba(59, 130, 246, 0.15) 0%, transparent 40%),
+    radial-gradient(circle at 85% 85%, rgba(139, 92, 246, 0.15) 0%, transparent 40%),
+    radial-gradient(circle at 50% 50%, rgba(16, 185, 129, 0.05) 0%, transparent 60%);
+  background-color: var(--bg-main);
+  filter: blur(120px);
+  animation: meshMove 20s infinite alternate;
+  pointer-events: none;
+}
+
+body.dark .nexus-mesh-bg {
+  background: 
+    radial-gradient(circle at 15% 20%, rgba(59, 100, 246, 0.22) 0%, transparent 45%),
+    radial-gradient(circle at 80% 75%, rgba(120, 60, 220, 0.20) 0%, transparent 45%),
+    radial-gradient(circle at 50% 50%, rgba(6, 30, 80, 0.8) 0%, transparent 70%);
+  background-color: var(--bg-main);
+}
+
+body.midnight .nexus-mesh-bg {
+  background: 
+    radial-gradient(circle at 10% 10%, rgba(129, 140, 248, 0.25) 0%, transparent 50%),
+    radial-gradient(circle at 90% 90%, rgba(192, 132, 252, 0.2) 0%, transparent 50%),
+    radial-gradient(circle at 50% 50%, rgba(15, 23, 42, 0.9) 0%, transparent 80%);
+  background-color: var(--bg-main);
+}
+
+body.cream .nexus-mesh-bg {
+  background: 
+    radial-gradient(circle at 20% 30%, rgba(212, 163, 115, 0.1) 0%, transparent 40%),
+    radial-gradient(circle at 80% 80%, rgba(233, 237, 201, 0.15) 0%, transparent 40%),
+    radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.5) 0%, transparent 60%);
+  background-color: var(--bg-main);
+}
+
+body.terminal .nexus-mesh-bg {
+  background: 
+    radial-gradient(circle at 50% 50%, rgba(0, 255, 65, 0.05) 0%, transparent 70%),
+    linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%),
+    linear-gradient(90deg, rgba(255, 0, 0, 0.06), rgba(0, 255, 0, 0.02), rgba(0, 0, 255, 0.06));
+  background-size: 100% 100%, 100% 4px, 3px 100%;
+  background-color: var(--bg-main);
+}
+
+body.synthwave .nexus-mesh-bg {
+  background: 
+    radial-gradient(circle at 20% 20%, rgba(255, 32, 121, 0.15) 0%, transparent 50%),
+    radial-gradient(circle at 80% 80%, rgba(8, 247, 254, 0.15) 0%, transparent 50%),
+    radial-gradient(circle at 50% 50%, rgba(26, 17, 51, 1) 0%, transparent 80%);
+  background-color: var(--bg-main);
+}
+
+@keyframes meshMove {
+  0% { transform: scale(1) translate(0); }
+  50% { transform: scale(1.1) translate(20px, -20px); }
+  100% { transform: scale(1) translate(-20px, 20px); }
+}
+
+.nexus-dots-bg {
+  position: fixed;
+  inset: 0 !important;
+  z-index: 10;
+  background-image: radial-gradient(var(--nexus-dot-color) 1.5px, transparent 1.5px);
+  background-size: 40px 40px;
+  background-position: center;
+  animation: dotsFloat 120s linear infinite;
+  pointer-events: none;
+}
+
+@keyframes dotsFloat {
+  from { background-position: 0 0; }
+  to { background-position: 40px 80px; }
+}
+
+.nexus-glass {
+  background: var(--nexus-surface);
+  backdrop-filter: var(--nexus-glass-blur);
+  -webkit-backdrop-filter: var(--nexus-glass-blur);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  box-shadow: var(--nexus-card-shadow);
+  border-radius: 32px;
+  position: relative;
+  transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+  overflow: hidden;
+}
+
+.nexus-glass::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(135deg, rgba(255,255,255,0.4) 0%, transparent 50%, rgba(255,255,255,0.1) 100%);
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+.nexus-glass:hover {
+  transform: translateY(-8px) scale(1.02);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.05);
+  border-color: rgba(59, 130, 246, 0.3);
+}
+
+html,
+body {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  font-family: var(--font-main);
+  background: var(--bg-main) !important;
+  min-height: 100vh;
+  min-height: 100dvh;
+  transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+  color: var(--text-main-light);
+  position: relative;
+  overflow-x: hidden;
+}
+
+html {
+  background: #080f1e !important; /* Deep Midnight Anchor */
+}
+
+app-root {
+  display: block;
+  background: transparent !important;
+}
+
+/* Global Nexus Immersion Breakout */
+body.nexus-immersion-mode {
+  overflow: hidden !important;
+  background: #04070f !important;
+}
+body.nexus-immersion-mode main,
+body.nexus-immersion-mode .route-anim-wrapper {
+  max-width: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  width: 100vw !important;
+  height: 100vh !important;
+  overflow: hidden !important;
+  position: fixed !important;
+  inset: 0 !important;
+  z-index: 9999 !important;
+}
+body.nexus-immersion-mode app-nexus-chamber,
+body.nexus-immersion-mode .nexus-chamber-container {
+  width: 100vw !important;
+  height: 100vh !important;
+}
+
+main {
+  position: relative;
+  z-index: 20;
+}
+
+body::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh;
+  z-index: -2;
+  background: var(--bg-overlay, rgba(255, 255, 255, 0.6));
+  pointer-events: none;
+}
+
+body.dark {
+  background: var(--bg-main) !important;
+  color: var(--content-primary) !important;
+}
+
+// Glass Skeleton System
+.skeleton-shimmer {
+  position: relative;
+  overflow: hidden;
+  background: var(--bg-surface-alt);
+  border-radius: inherit;
+}
+
+.skeleton-shimmer::after {
+  content: "";
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0.05) 50%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  animation: shimmer-swipe 2s infinite;
+  z-index: 10;
+}
+
+body.dark .skeleton-shimmer::after {
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0.03) 50%,
+    rgba(255, 255, 255, 0) 100%
+  );
+}
+
+@keyframes shimmer-swipe {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
+}
+
+.glass-skeleton-pill {
+  height: 20px;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 10px;
+  @extend .skeleton-shimmer;
+}
+
+.glass-skeleton-circle {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.05);
+}
+
+// System-Wide Skeleton Silhouettes
+.sk-card { 
+  background: var(--bg-surface-alt); border-radius: 28px; border: 1px solid var(--border-adaptive); 
+  height: 180px; position: relative; overflow: hidden;
+}
+.sk-card::after { @extend .skeleton-shimmer; }
+
+.sk-list-item { 
+  background: var(--bg-surface-alt); border-radius: 16px; border: 1px solid var(--border-adaptive);
+  height: 72px; width: 100%; position: relative; overflow: hidden;
+}
+.sk-list-item::after { @extend .skeleton-shimmer; }
+
+.sk-avatar { 
+  width: 48px; height: 48px; border-radius: 50%; background: var(--bg-hover);
+  position: relative; overflow: hidden;
+}
+.sk-avatar::after { @extend .skeleton-shimmer; }
+
+.sk-line { 
+  height: 12px; border-radius: 6px; background: var(--bg-hover);
+  position: relative; overflow: hidden;
+}
+.sk-line::after { @extend .skeleton-shimmer; }
+.sk-line.short { width: 40%; }
+.sk-line.med { width: 65%; }
+.sk-line.long { width: 90%; }
+.sk-line.thick { height: 20px; }
+
+// Base animation classes
+.fade-in {
+  animation: fadeIn 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+}
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.ripple {
+  position: relative;
+  overflow: hidden;
+}
+
+.ripple:after {
+  content: '';
+  display: block;
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+  width: 100px;
+  height: 100px;
+  top: 50%;
+  left: 50%;
+  background: rgba(0, 0, 0, 0.08);
+  transform: translate(-50%, -50%) scale(0);
+  opacity: 0;
+  transition: opacity 0.6s, transform 0.4s;
+}
+
+.ripple:active:after {
+  transform: translate(-50%, -50%) scale(1);
+  opacity: 1;
+  transition: 0s;
+}
+
+/* Global Font Sizes */
+body.font-sm { font-size: 13.5px !important; }
+body.font-md { font-size: 16px !important; }
+body.font-lg { font-size: 19.5px !important; }
+
+html, body {
+  overflow-x: hidden;
+  width: 100%;
+  height: 100%;
+  min-height: 100%;
+}
+
+/* Global UI Scaling */
+html.scale-80 { zoom: 0.8 !important; }
+html.scale-90 { zoom: 0.9 !important; }
+html.scale-100 { zoom: 1 !important; }
+html.scale-110 { zoom: 1.1 !important; }
+html.scale-120 { zoom: 1.2 !important; }
