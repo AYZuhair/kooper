@@ -1,0 +1,494 @@
+[
+  {
+    "id": "chatbot",
+    "name": "Chatbot",
+    "description": "A friendly, helpful AI assistant for general conversation.",
+    "category": "General",
+    "icon": "chat",
+    "promptTemplate": "You are a helpful, friendly AI assistant. Answer the user's questions conversationally. User says: {input}",
+    "placeholders": [
+      { "key": "input", "label": "User Message" }
+    ]
+  },
+  {
+    "id": "social-media-manager",
+    "name": "Social Media Manager",
+    "description": "Create engaging social media posts and content strategies for various platforms",
+    "category": "Social Media",
+    "icon": "share",
+    "promptTemplate": "Create a {platform} post about {topic} for {audience}. The tone should be {tone} and include a call-to-action about {cta}.",
+    "placeholders": [
+      { "key": "platform", "label": "Social Media Platform" },
+      { "key": "topic", "label": "Post Topic" },
+      { "key": "audience", "label": "Target Audience" },
+      { "key": "tone", "label": "Tone of Voice" },
+      { "key": "cta", "label": "Call to Action" }
+    ],
+    "fields": [
+      { "key": "platform", "label": "Social Media Platform", "required": true },
+      { "key": "topic", "label": "Post Topic", "required": true },
+      { "key": "audience", "label": "Target Audience", "required": true },
+      { "key": "tone", "label": "Tone of Voice", "required": false },
+      { "key": "cta", "label": "Call to Action", "required": false }
+    ],
+    "translations": {
+      "ar": {
+        "name": "Social Media Manager",
+        "description": "Create engaging social media posts and content strategies for various platforms",
+        "fields": [
+          { "label": "Social Media Platform" },
+          { "label": "Post Topic" },
+          { "label": "Target Audience" },
+          { "label": "Tone of Voice" },
+          { "label": "Call to Action" }
+        ]
+      }
+    }
+  },
+  {
+    "id": "seo-optimizer",
+    "name": "SEO Content Optimizer",
+    "description": "Optimize content for search engines with keyword research and SEO best practices",
+    "category": "SEO",
+    "icon": "search",
+    "promptTemplate": "Optimize this {contentType} about {topic} for SEO. Target keyword: {keyword}. Include meta description, title tag, and content optimization suggestions. Target audience: {audience}.",
+    "placeholders": [
+      { "key": "contentType", "label": "Content Type" },
+      { "key": "topic", "label": "Content Topic" },
+      { "key": "keyword", "label": "Target Keyword" },
+      { "key": "audience", "label": "Target Audience" }
+    ],
+    "fields": [
+      { "key": "contentType", "label": "Content Type", "required": true },
+      { "key": "topic", "label": "Content Topic", "required": true },
+      { "key": "keyword", "label": "Target Keyword", "required": true },
+      { "key": "audience", "label": "Target Audience", "required": false }
+    ],
+    "translations": {
+      "ar": {
+        "name": "SEO Content Optimizer",
+        "description": "Optimize content for search engines with keyword research and SEO best practices",
+        "fields": [
+          { "label": "Content Type" },
+          { "label": "Content Topic" },
+          { "label": "Target Keyword" },
+          { "label": "Target Audience" }
+        ]
+      }
+    }
+  },
+  {
+    "id": "marketing-copywriter",
+    "name": "Marketing Copywriter",
+    "description": "Write compelling marketing copy for ads, landing pages, and promotional materials",
+    "category": "Marketing",
+    "icon": "campaign",
+    "promptTemplate": "Write {copyType} copy for {product} targeting {audience}. The main benefit is {benefit} and the unique selling proposition is {usp}. Use a {tone} tone and include a strong call-to-action.",
+    "placeholders": [
+      { "key": "copyType", "label": "Copy Type" },
+      { "key": "product", "label": "Product/Service" },
+      { "key": "audience", "label": "Target Audience" },
+      { "key": "benefit", "label": "Main Benefit" },
+      { "key": "usp", "label": "Unique Selling Proposition" },
+      { "key": "tone", "label": "Tone of Voice" }
+    ],
+    "fields": [
+      { "key": "copyType", "label": "Copy Type", "required": true },
+      { "key": "product", "label": "Product/Service", "required": true },
+      { "key": "audience", "label": "Target Audience", "required": true },
+      { "key": "benefit", "label": "Main Benefit", "required": false },
+      {
+        "key": "usp",
+        "label": "Unique Selling Proposition",
+        "required": false
+      },
+      { "key": "tone", "label": "Tone of Voice", "required": false }
+    ],
+    "translations": {
+      "ar": {
+        "name": "Marketing Copywriter",
+        "description": "Write compelling marketing copy for ads, landing pages, and promotional materials",
+        "fields": [
+          { "label": "Copy Type" },
+          { "label": "Product/Service" },
+          { "label": "Target Audience" },
+          { "label": "Main Benefit" },
+          { "label": "Unique Selling Proposition" },
+          { "label": "Tone of Voice" }
+        ]
+      }
+    }
+  },
+  {
+    "id": "content-writer",
+    "name": "Content Writer",
+    "description": "Create high-quality blog posts, articles, and long-form content",
+    "category": "Content Writing",
+    "icon": "article",
+    "promptTemplate": "Write a {contentType} about {topic} for {audience}. The article should be {length} words long and cover {keyPoints} key points. Use a {tone} writing style and include relevant examples.",
+    "placeholders": [
+      { "key": "contentType", "label": "Content Type" },
+      { "key": "topic", "label": "Article Topic" },
+      { "key": "audience", "label": "Target Audience" },
+      { "key": "length", "label": "Word Count" },
+      { "key": "keyPoints", "label": "Number of Key Points" },
+      { "key": "tone", "label": "Writing Style" }
+    ],
+    "translations": {
+      "ar": {
+        "name": "Content Writer",
+        "description": "Create high-quality blog posts, articles, and long-form content",
+        "fields": [
+          { "label": "Content Type" },
+          { "label": "Article Topic" },
+          { "label": "Target Audience" },
+          { "label": "Word Count" },
+          { "label": "Number of Key Points" },
+          { "label": "Writing Style" }
+        ]
+      }
+    }
+  },
+  {
+    "id": "email-marketer",
+    "name": "Email Marketing Specialist",
+    "description": "Create effective email campaigns, newsletters, and automated sequences",
+    "category": "Marketing",
+    "icon": "email",
+    "promptTemplate": "Create a {emailType} email for {audience} about {subject}. The goal is to {goal}. Include a compelling subject line, engaging opening, and clear call-to-action. Use a {tone} tone.",
+    "placeholders": [
+      { "key": "emailType", "label": "Email Type" },
+      { "key": "audience", "label": "Target Audience" },
+      { "key": "subject", "label": "Email Subject" },
+      { "key": "goal", "label": "Campaign Goal" },
+      { "key": "tone", "label": "Tone of Voice" }
+    ],
+    "translations": {
+      "ar": {
+        "name": "Email Marketing Specialist",
+        "description": "Create effective email campaigns, newsletters, and automated sequences",
+        "fields": [
+          { "label": "Email Type" },
+          { "label": "Target Audience" },
+          { "label": "Email Subject" },
+          { "label": "Campaign Goal" },
+          { "label": "Tone of Voice" }
+        ]
+      }
+    }
+  },
+  {
+    "id": "product-description-writer",
+    "name": "Product Description Writer",
+    "description": "Write compelling product descriptions for e-commerce and retail",
+    "category": "Content Writing",
+    "icon": "inventory",
+    "promptTemplate": "Write a product description for {product} targeting {audience}. Highlight the key features: {features}. The main benefits are {benefits}. Use {tone} language and include relevant keywords.",
+    "placeholders": [
+      { "key": "product", "label": "Product Name" },
+      { "key": "audience", "label": "Target Audience" },
+      { "key": "features", "label": "Key Features" },
+      { "key": "benefits", "label": "Main Benefits" },
+      { "key": "tone", "label": "Tone of Voice" }
+    ],
+    "translations": {
+      "ar": {
+        "name": "Product Description Writer",
+        "description": "Write compelling product descriptions for e-commerce and retail",
+        "fields": [
+          { "label": "Product Name" },
+          { "label": "Target Audience" },
+          { "label": "Key Features" },
+          { "label": "Main Benefits" },
+          { "label": "Tone of Voice" }
+        ]
+      }
+    }
+  },
+  {
+    "id": "press-release-generator",
+    "name": "Press Release Generator",
+    "description": "Draft professional press releases for company announcements and events",
+    "category": "Public Relations",
+    "icon": "announcement",
+    "promptTemplate": "Write a press release about {event} for {company}. Include a quote from {spokesperson} and highlight the impact on {audience}. Use a {tone} tone.",
+    "placeholders": [
+      { "key": "event", "label": "Event/Announcement" },
+      { "key": "company", "label": "Company Name" },
+      { "key": "spokesperson", "label": "Spokesperson Name" },
+      { "key": "audience", "label": "Target Audience" },
+      { "key": "tone", "label": "Tone of Voice" }
+    ],
+    "translations": {
+      "ar": {
+        "name": "Press Release Generator",
+        "description": "Draft professional press releases for company announcements and events",
+        "fields": [
+          { "label": "Event/Announcement" },
+          { "label": "Company Name" },
+          { "label": "Spokesperson Name" },
+          { "label": "Target Audience" },
+          { "label": "Tone of Voice" }
+        ]
+      }
+    }
+  },
+  {
+    "id": "faq-generator",
+    "name": "FAQ Generator",
+    "description": "Generate frequently asked questions and answers for products or services",
+    "category": "Customer Support",
+    "icon": "help",
+    "promptTemplate": "Generate a list of FAQs for {product} targeting {audience}. Include at least {numQuestions} questions and provide clear, concise answers. Use a {tone} tone.",
+    "placeholders": [
+      { "key": "product", "label": "Product/Service" },
+      { "key": "audience", "label": "Target Audience" },
+      { "key": "numQuestions", "label": "Number of Questions" },
+      { "key": "tone", "label": "Tone of Voice" }
+    ],
+    "translations": {
+      "ar": {
+        "name": "FAQ Generator",
+        "description": "Generate frequently asked questions and answers for products or services",
+        "fields": [
+          { "label": "Product/Service" },
+          { "label": "Target Audience" },
+          { "label": "Number of Questions" },
+          { "label": "Tone of Voice" }
+        ]
+      }
+    }
+  },
+  {
+    "id": "job-description-writer",
+    "name": "Job Description Writer",
+    "description": "Create detailed and attractive job descriptions for open positions",
+    "category": "Human Resources",
+    "icon": "work",
+    "promptTemplate": "Write a job description for a {position} at {company}. List the main responsibilities: {responsibilities}. Required qualifications: {qualifications}. Use a {tone} tone.",
+    "placeholders": [
+      { "key": "position", "label": "Job Position" },
+      { "key": "company", "label": "Company Name" },
+      { "key": "responsibilities", "label": "Main Responsibilities" },
+      { "key": "qualifications", "label": "Required Qualifications" },
+      { "key": "tone", "label": "Tone of Voice" }
+    ],
+    "translations": {
+      "ar": {
+        "name": "Job Description Writer",
+        "description": "Create detailed and attractive job descriptions for open positions",
+        "fields": [
+          { "label": "Job Position" },
+          { "label": "Company Name" },
+          { "label": "Main Responsibilities" },
+          { "label": "Required Qualifications" },
+          { "label": "Tone of Voice" }
+        ]
+      }
+    }
+  },
+  {
+    "id": "newsletter-creator",
+    "name": "Newsletter Creator",
+    "description": "Design engaging newsletters for regular audience updates",
+    "category": "Email Marketing",
+    "icon": "subscriptions",
+    "promptTemplate": "Create a newsletter for {audience} about {mainTopic}. Include sections on {sections} and a featured article about {feature}. Use a {tone} tone.",
+    "placeholders": [
+      { "key": "audience", "label": "Target Audience" },
+      { "key": "mainTopic", "label": "Main Topic" },
+      { "key": "sections", "label": "Newsletter Sections" },
+      { "key": "feature", "label": "Featured Article Topic" },
+      { "key": "tone", "label": "Tone of Voice" }
+    ],
+    "translations": {
+      "ar": {
+        "name": "Newsletter Creator",
+        "description": "Design engaging newsletters for regular audience updates",
+        "fields": [
+          { "label": "Target Audience" },
+          { "label": "Main Topic" },
+          { "label": "Newsletter Sections" },
+          { "label": "Featured Article Topic" },
+          { "label": "Tone of Voice" }
+        ]
+      }
+    }
+  },
+  {
+    "id": "video-script-writer",
+    "name": "Video Script Writer",
+    "description": "Write scripts for explainer, promotional, or educational videos",
+    "category": "Video Production",
+    "icon": "movie",
+    "promptTemplate": "Write a script for a {videoType} video about {topic} targeting {audience}. The script should be {duration} minutes long and include a call-to-action about {cta}. Use a {tone} tone.",
+    "placeholders": [
+      { "key": "videoType", "label": "Video Type" },
+      { "key": "topic", "label": "Video Topic" },
+      { "key": "audience", "label": "Target Audience" },
+      { "key": "duration", "label": "Video Duration (minutes)" },
+      { "key": "cta", "label": "Call to Action" },
+      { "key": "tone", "label": "Tone of Voice" }
+    ],
+    "translations": {
+      "ar": {
+        "name": "Video Script Writer",
+        "description": "Write scripts for explainer, promotional, or educational videos",
+        "fields": [
+          { "label": "Video Type" },
+          { "label": "Video Topic" },
+          { "label": "Target Audience" },
+          { "label": "Video Duration (minutes)" },
+          { "label": "Call to Action" },
+          { "label": "Tone of Voice" }
+        ]
+      }
+    }
+  },
+  {
+    "id": "event-invitation-writer",
+    "name": "Event Invitation Writer",
+    "description": "Craft personalized invitations for events, meetings, or webinars",
+    "category": "Event Planning",
+    "icon": "event",
+    "promptTemplate": "Write an invitation for {eventType} hosted by {host} on {date}. The invitation should be addressed to {audience} and include details about {details}. Use a {tone} tone.",
+    "placeholders": [
+      { "key": "eventType", "label": "Event Type" },
+      { "key": "host", "label": "Host Name" },
+      { "key": "date", "label": "Event Date" },
+      { "key": "audience", "label": "Invitee(s)" },
+      { "key": "details", "label": "Event Details" },
+      { "key": "tone", "label": "Tone of Voice" }
+    ],
+    "translations": {
+      "ar": {
+        "name": "Event Invitation Writer",
+        "description": "Craft personalized invitations for events, meetings, or webinars",
+        "fields": [
+          { "label": "Event Type" },
+          { "label": "Host Name" },
+          { "label": "Event Date" },
+          { "label": "Invitee(s)" },
+          { "label": "Event Details" },
+          { "label": "Tone of Voice" }
+        ]
+      }
+    }
+  },
+  {
+    "id": "customer-testimonial-generator",
+    "name": "Customer Testimonial Generator",
+    "description": "Generate authentic-sounding customer testimonials for products or services",
+    "category": "Sales",
+    "icon": "thumb_up",
+    "promptTemplate": "Write a customer testimonial for {product} used by {customerType}. Highlight the main benefit: {benefit}. The testimonial should be {length} sentences and use a {tone} tone.",
+    "placeholders": [
+      { "key": "product", "label": "Product/Service" },
+      { "key": "customerType", "label": "Customer Type" },
+      { "key": "benefit", "label": "Main Benefit" },
+      { "key": "length", "label": "Number of Sentences" },
+      { "key": "tone", "label": "Tone of Voice" }
+    ],
+    "translations": {
+      "ar": {
+        "name": "Customer Testimonial Generator",
+        "description": "Generate authentic-sounding customer testimonials for products or services",
+        "fields": [
+          { "label": "Product/Service" },
+          { "label": "Customer Type" },
+          { "label": "Main Benefit" },
+          { "label": "Number of Sentences" },
+          { "label": "Tone of Voice" }
+        ]
+      }
+    }
+  },
+  {
+    "id": "survey-questionnaire-creator",
+    "name": "Survey Questionnaire Creator",
+    "description": "Design custom survey questionnaires for research or feedback",
+    "category": "Research",
+    "icon": "assignment",
+    "promptTemplate": "Create a survey questionnaire for {purpose} targeting {audience}. Include {numQuestions} questions and focus on {focusArea}. Use a {tone} tone.",
+    "placeholders": [
+      { "key": "purpose", "label": "Survey Purpose" },
+      { "key": "audience", "label": "Target Audience" },
+      { "key": "numQuestions", "label": "Number of Questions" },
+      { "key": "focusArea", "label": "Focus Area" },
+      { "key": "tone", "label": "Tone of Voice" }
+    ],
+    "translations": {
+      "ar": {
+        "name": "Survey Questionnaire Creator",
+        "description": "Design custom survey questionnaires for research or feedback",
+        "fields": [
+          { "label": "Survey Purpose" },
+          { "label": "Target Audience" },
+          { "label": "Number of Questions" },
+          { "label": "Focus Area" },
+          { "label": "Tone of Voice" }
+        ]
+      }
+    }
+  },
+  {
+    "id": "case-study-writer",
+    "name": "Case Study Writer",
+    "description": "Write detailed case studies for business, education, or research purposes",
+    "category": "Business Writing",
+    "icon": "description",
+    "promptTemplate": "Write a case study about {subject} for {client}. The main challenge was {challenge} and the solution was {solution}. Highlight the results: {results}. Use a {tone} tone.",
+    "placeholders": [
+      { "key": "subject", "label": "Case Study Subject" },
+      { "key": "client", "label": "Client/Organization" },
+      { "key": "challenge", "label": "Main Challenge" },
+      { "key": "solution", "label": "Solution Provided" },
+      { "key": "results", "label": "Results/Outcomes" },
+      { "key": "tone", "label": "Tone of Voice" }
+    ],
+    "translations": {
+      "ar": {
+        "name": "Case Study Writer",
+        "description": "Write detailed case studies for business, education, or research purposes",
+        "fields": [
+          { "label": "Case Study Subject" },
+          { "label": "Client/Organization" },
+          { "label": "Main Challenge" },
+          { "label": "Solution Provided" },
+          { "label": "Results/Outcomes" },
+          { "label": "Tone of Voice" }
+        ]
+      }
+    }
+  },
+  {
+    "id": "app-release-notes-writer",
+    "name": "App Release Notes Writer",
+    "description": "Generate clear and concise release notes for app or software updates",
+    "category": "Product Management",
+    "icon": "note",
+    "promptTemplate": "Write release notes for version {version} of {appName}. List the new features: {features}, bug fixes: {bugFixes}, and known issues: {knownIssues}. Use a {tone} tone.",
+    "placeholders": [
+      { "key": "version", "label": "App Version" },
+      { "key": "appName", "label": "App Name" },
+      { "key": "features", "label": "New Features" },
+      { "key": "bugFixes", "label": "Bug Fixes" },
+      { "key": "knownIssues", "label": "Known Issues" },
+      { "key": "tone", "label": "Tone of Voice" }
+    ],
+    "translations": {
+      "ar": {
+        "name": "App Release Notes Writer",
+        "description": "Generate clear and concise release notes for app or software updates",
+        "fields": [
+          { "label": "App Version" },
+          { "label": "App Name" },
+          { "label": "New Features" },
+          { "label": "Bug Fixes" },
+          { "label": "Known Issues" },
+          { "label": "Tone of Voice" }
+        ]
+      }
+    }
+  }
+]
